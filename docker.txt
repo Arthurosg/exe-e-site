@@ -1,0 +1,12 @@
+abrir o dokcer composer: 
+cd C:\Users\id642\Desktop\WEBprophase\forfeit; docker compose up --build
+
+
+Teste do fluxo
+Inicie o Docker (MySQL + Next.js)
+Execute o ProPhase: npm run tauri:dev
+Clique em "Entrar com OAuth"
+O navegador deve abrir em http://localhost:3000/api/oauth/authorize?...
+Após login, deve redirecionar para prophase://callback?code=...
+O ProPhase deve receber o callback e trocar o código por token
+Tudo configurado corretamente. O fluxo deve funcionar quando o Docker estiver rodando.
