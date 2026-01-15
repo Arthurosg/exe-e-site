@@ -172,14 +172,29 @@ fn handle_oauth_callback(url: String, window: Window) -> Result<(), String> {
 
 fn main() {
     tauri::Builder::default()
+        .plugin(tauri_plugin_deep_link::init())
         .setup(|app| {
             start_tracker(app.handle().clone());
             
-            // Captura argumentos de linha de comando (deep link)
-            let app_handle = app.handle();
+            // Listener para deep links (myapp://callback?code=XXX)
+            let app_handle = app.handle().clone();
+            app.listen("deep-link://new-url", move |event| {
+                // Payload é um array de URLs
+                if let Some(urls) = event.payload().strip_prefix('[').and_then(|s| s.strip_suffix(']')) {
+                    // Parse do JSON array
+                    let url_str = urls.trim_matches('"');
+                    if url_str.starts_with("myapp://") || url_str.starts_with("prophase://") {
+                        if let Some(window) = app_handle.get_webview_window("main") {
+                            let _ = window.emit("oauth-callback-url", url_str);
+                        }
+                    }
+                }
+            });
+            
+            // Também captura argumentos de linha de comando (quando app é iniciado via deep link)
             if let Some(url) = std::env::args().nth(1) {
-                if url.starts_with("prophase://") {
-                    // Emite evento para o frontend processar o callback
+                if url.starts_with("myapp://") || url.starts_with("prophase://") {
+                    let app_handle = app.handle();
                     if let Some(window) = app_handle.get_webview_window("main") {
                         let _ = window.emit("oauth-callback-url", url);
                     }

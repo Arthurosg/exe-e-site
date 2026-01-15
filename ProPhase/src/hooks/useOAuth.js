@@ -4,9 +4,9 @@ import * as oauth from '../utils/oauth'
 // Configuração OAuth
 const OAUTH_CONFIG = {
   clientId: 'desktop_app',
-  redirectUri: 'prophase://callback', // Deep link
-  authEndpoint: 'http://localhost:3000/api/oauth/authorize',
-  tokenEndpoint: 'http://localhost:3000/api/oauth/token',
+  redirectUri: 'myapp://callback', // Deep link (custom protocol)
+  authEndpoint: 'http://localhost:3000/api/auth/authorization',
+  tokenEndpoint: 'http://localhost:3000/api/auth/exe-token',
 }
 
 export function useOAuth() {

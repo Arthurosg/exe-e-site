@@ -45,9 +45,8 @@ export function buildAuthorizationUrl(codeChallenge, clientId, redirectUri, auth
     client_id: clientId,
     response_type: 'code',
     redirect_uri: redirectUri,
-    code_challenge: codeChallenge,
-    code_challenge_method: 'S256',
-    scope: 'openid profile email', // Ajuste conforme necessário
+    code_verifier_challenge: codeChallenge,  // Backend espera este nome
+    code_verifier_method: 'S256',             // Backend espera este nome
   })
   
   return `${authEndpoint}?${params.toString()}`
